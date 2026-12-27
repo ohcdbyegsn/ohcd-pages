@@ -25,12 +25,19 @@ if(r)l.s.playbackRate.value=r;l.g.gain.cancelScheduledValues(ctx.currentTime);l.
 clearTimeout(l.t);if(!v)l.t=setTimeout(function(){try{l.s.stop()}catch(e){}if(loops[n]==l)delete loops[n]},600)}
 var rubT;function rub(n,dist,r){if(!live())return;loop(n,Math.min(1,.25+dist/60),r);clearTimeout(rubT);rubT=setTimeout(function(){['cloth','glass','sponge','sheet'].forEach(function(k){if(loops[k])loop(k,0)})},110)}
 function quiet(){Object.keys(loops).forEach(function(k){loop(k,0)})}
-window.SND={play:play,loop:loop,rub:rub,on:function(){return on}};
+window.SND={info:function(){return {ctx:ctx,ready:bufs.map(function(b){return b?1:0})}},play:play,loop:loop,rub:rub,on:function(){return on}};
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(k){addEventListener(k,wake,{capture:true,passive:true})});
 D.addEventListener('visibilitychange',function(){if(!ctx)return;if(D.hidden)ctx.suspend();else if(on)ctx.resume()});
 var c=navigator.connection;if(on&&AC&&!(c&&c.saveData))all();
+/* phones: some browsers wait after the finger lifts to see whether a second tap follows, and only then report the click. The things that answer with a sound answer to the finger itself. Links, forms and dragging stay as they are. */
+var FAST='.tap,.hcat,.bub,.snd,.again,.ask li button,.wall.soon li,.tilt,.wipe .hero1,.phero .bot img,[data-add],[data-fast]',f0=null;
+addEventListener('touchstart',function(e){var t=e.touches[0];f0=e.touches.length==1?[t.clientX,t.clientY,performance.now()]:null},{capture:true,passive:true});
+addEventListener('touchend',function(e){var a=f0,t=e.changedTouches[0],g=e.target;f0=null;if(!a||!t||e.touches.length||!e.cancelable||!g.closest||performance.now()-a[2]>600||Math.hypot(t.clientX-a[0],t.clientY-a[1])>10)return;
+if(!g.closest(FAST)||g.closest('a,input,select,textarea,label'))return;e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:t.clientX,clientY:t.clientY}))},{capture:true,passive:false});
 /* the button */
 var L=D.querySelector('.top .lang');if(L&&AC){var b=D.createElement('button');b.type='button';b.className='snd';b.setAttribute('aria-label','Sound · الصوت');
 b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10.500h5l6.500-5.500v18L9 17.500H4z" fill="currentColor"/><path class="w" d="M19 10q3 4 0 8M22 7q5.500 7 0 14"/><path class="x" d="M19.500 10.500l6 7M25.500 10.500l-6 7"/></svg>';
 var show=function(){b.setAttribute('aria-pressed',on);dot()};btn=b;show();b.addEventListener('click',function(){on=on&&!was?true:!on;/* the first tap on a phone starts the sound, it must not switch it off */try{localStorage.setItem('ohcd-sound',on?'on':'off')}catch(e){}show();if(on){wake();play('bell');D.dispatchEvent(new Event('ohcd-sound'))}else{q=[];if(ctx)quiet()}});L.parentNode.insertBefore(b,L)}
+/* ohcdbyegsn.com/?sound opens a small measuring card, for us only while we test */
+if(/[?&]sound\b/.test(location.search)){var m=D.createElement('script');m.src=BASE.replace(/sfx-$/,'sound-test.js');D.head.appendChild(m)}
 })();
