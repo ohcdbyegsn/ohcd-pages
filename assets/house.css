@@ -78,7 +78,7 @@ html[lang=ar] .steps li:before{content:counter(s,arabic-indic)}.steps b{display:
 .paint{display:block;width:min(430px,78vw);margin:0 auto;padding:0;position:relative;top:0}.paint .str{width:100%;height:auto;overflow:visible}.paint img{width:100%;height:auto;border:12px solid #111;outline:2px solid #FFFAEF;outline-offset:-9px;background:#111}.paint{padding-top:46px}
 .hang h2{font-size:clamp(32px,4.4vw,60px)}.hang .q{font-size:clamp(19px,1.8vw,24px);margin-top:18px;max-width:24em;line-height:1.4}.hang :focus-visible{outline-color:var(--wk)}
 /* the neighbours */
-.near2 h2{font-size:clamp(32px,4.2vw,56px);padding:80px clamp(18px,4vw,48px) 32px;max-width:1240px;margin:auto}.wall.row{display:flex;flex-wrap:wrap}.wall.row li{flex:1 1 230px}
+.near2 h2{font-size:clamp(32px,4.2vw,56px);padding:80px clamp(18px,4vw,48px) 32px;max-width:1240px;margin:auto}.wall.row{display:flex;flex-wrap:wrap}.wall.row li{flex:1 1 230px}@media(min-width:900px){.wall.six li{flex-basis:15%}}
 .pn{display:grid;grid-template-columns:1fr 1fr;background:#111}.pn a{background:var(--c);color:var(--k);text-decoration:none;padding:30px clamp(18px,4vw,48px);font-weight:600;font-size:clamp(17px,2vw,26px);line-height:1.2;display:flex;align-items:center;gap:14px;min-height:96px}.pn a:last-child{justify-content:flex-end;text-align:end}.pn a:hover b{text-decoration:underline;text-underline-offset:6px}.pn b{font-weight:600}.pn i{font-style:normal;font-size:1.3em;line-height:1}
 .pn a:focus-visible,.wall a:focus-visible{outline-offset:-6px;box-shadow:none}
 /* contact and 404 */
