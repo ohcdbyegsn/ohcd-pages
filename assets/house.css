@@ -81,7 +81,7 @@ html[lang=ar] .steps li:before{content:counter(s,arabic-indic)}.steps b{display:
 .paint{display:block;width:min(430px,78vw);margin:0 auto;padding:0;position:relative;top:0}.paint .str{width:100%;height:auto;overflow:visible}.paint img{width:100%;height:auto;border:12px solid #111;outline:2px solid #FFFAEF;outline-offset:-9px;background:#111}.paint{padding-top:46px}
 .hang h2{font-size:clamp(32px,4.4vw,60px)}.hang .q{font-size:clamp(19px,1.8vw,24px);margin-top:18px;max-width:24em;line-height:1.4}.hang :focus-visible{outline-color:var(--wk)}
 /* the neighbours */
-.near2 h2{font-size:clamp(32px,4.2vw,56px);padding:80px clamp(18px,4vw,48px) 32px;max-width:1240px;margin:auto}.wall.row{display:flex;flex-wrap:wrap}.wall.row li{flex:1 1 230px}@media(min-width:900px){.wall.six li{flex-basis:15%}}
+.near2 h2{font-size:clamp(32px,4.2vw,56px);padding:80px clamp(18px,4vw,48px) 32px;max-width:1240px;margin:auto}.wall.row{display:flex;flex-wrap:wrap}.wall.row li{flex:1 1 230px}@media(min-width:900px){.wall.six li{flex-basis:30%}}@media(min-width:1200px){.wall.six li{flex-basis:15%}}
 .pn{display:grid;grid-template-columns:1fr 1fr;background:#111}.pn a{background:var(--c);color:var(--k);text-decoration:none;padding:30px clamp(18px,4vw,48px);font-weight:600;font-size:clamp(17px,2vw,26px);line-height:1.2;display:flex;align-items:center;gap:14px;min-height:96px}.pn a:last-child{justify-content:flex-end;text-align:end}.pn a:hover b{text-decoration:underline;text-underline-offset:6px}.pn b{font-weight:600}.pn i{font-style:normal;font-size:1.3em;line-height:1}
 .pn a:focus-visible,.wall a:focus-visible{outline-offset:-6px;box-shadow:none}
 /* contact and 404 */
@@ -94,6 +94,13 @@ html[lang=ar] .steps li:before{content:counter(s,arabic-indic)}.steps b{display:
 .use{grid-template-columns:1fr;padding-block:60px}.use .m{order:2}.film{max-width:360px;margin:auto}.hang .in{grid-template-columns:1fr;gap:44px;text-align:center}.hang .q,html[lang=ar] .hang .q[lang=en]{margin-inline:auto;text-align:center}.paint{width:min(330px,68vw)}.hang .tilt{--d:-6deg!important}.hang .say2{min-height:170px}.near2 h2{padding-top:60px}.wall.row li{flex-basis:44%}.wall.row a{aspect-ratio:auto;height:290px}
 .call .in{grid-template-columns:1fr;padding-block:48px}.phone{width:min(330px,76vw)}.lost .board{width:min(420px,68vw)}.pn a{padding:22px 16px}}
 @media(min-width:900px) and (max-height:640px){.phero .l{padding:32px 0}}
+
+/* what it does, under the name on every tile */
+.wall b{flex-direction:column;gap:4px}.wall b small{font-size:13px;font-weight:500;line-height:1.35;text-wrap:balance}.wall li:has(small) .pic{inset-block-end:112px}.wall li:has(small) b{height:102px;justify-content:flex-start}.ans .q:has(+.wh){margin-bottom:8px}.ans .wh{margin-bottom:20px;font-size:17px;font-weight:600;max-width:26em}
+@media(hover:hover) and (min-width:700px){.wall b small{font-size:14px}.wall li:has(small) .pic{inset-block-end:176px}.wall li:has(small) b{height:auto;inset-block-end:60px}}
+
+/* a narrow neighbour tile */
+.near2 .wall b{padding-inline:12px}@media(max-width:899px){.near2 .wall.row a{height:320px}}@media(hover:hover) and (min-width:700px){.near2 .wall li:has(small) .pic{inset-block-end:150px}.near2 .wall li:has(small) b{inset-block:auto 0;height:134px;transform:none!important}.near2 .wall li:has(small) q{display:none}}
 
 /* ---------- shop ---------- */
 .bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;text-decoration:none;white-space:nowrap}.bag:hover span{text-decoration:underline;text-underline-offset:6px}.bag b{min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:#FFFAEF;color:#111;font-size:14px;line-height:26px;text-align:center}
@@ -111,6 +118,13 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}legend{font-weight:60
 .form input[type=tel]{unicode-bidi:bidi-override}
 @media(max-width:430px){.bag span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){.toast,.plus{transition:none}}
+/* home: how to order. Three framed pictures on the yellow kitchen wall; the middle one hangs crooked until you touch it */
+.order{background:#DFC22E;color:#111;padding:76px clamp(18px,4vw,48px) 84px;position:relative}.order h2{font-size:clamp(32px,4.2vw,56px);text-align:center;padding:0;max-width:none}.order ol{list-style:none;padding:0;margin:44px auto 0;max-width:1240px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.order li{text-align:center}.fr{display:block;position:relative;width:min(300px,100%);margin:0 auto;padding:44px 0 0;background:none;border:0;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.9,.5,1)}.fr svg{display:block;width:100%;height:auto;overflow:visible}button.fr{cursor:pointer;transform:rotate(-7deg)}button.fr.ok{transform:none;cursor:default}
+.fr .bts{position:absolute;inset-inline:0;bottom:29%;height:42%;display:flex;justify-content:center;align-items:flex-end;gap:3%}.fr .bts img{height:100%;width:auto;max-width:22%;object-fit:contain;object-position:bottom}.fr .bts+svg.front{position:absolute;inset:44px 0 0}
+.order h3{font-size:22px;line-height:1.35;margin-top:24px}.order li p{margin:8px auto 0;max-width:22em;font-size:17px;line-height:1.5}.order .go{text-align:center;margin-top:40px}.order .d{display:inline-block;font-size:14px;line-height:1.4;border:1px dashed #111;padding:4px 10px;margin:0 auto}.order .mk{text-align:center;margin-top:34px}
+@media(max-width:899px){.order{padding-block:60px}.order ol{grid-template-columns:1fr;gap:40px;margin-top:28px}.fr{width:min(240px,64vw)}.order h3{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.fr{transition:none}}
 /* phone: the order buttons stay at hand once the first ones have scrolled away */
 .bar{display:none}
 @media(max-width:899px){.bar{position:fixed;z-index:20;inset:auto 0 0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--c);border-top:3px solid #111;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}.bar.on{transform:none;visibility:visible;transition:transform .3s}.bar .btn{flex:1 1 0;margin:0;padding:13px 6px;font-size:15px;text-align:center;white-space:nowrap;background:var(--k);color:var(--c)}.bar .btn.wa{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}.bar :focus-visible{outline-color:var(--k)}body:has(.bar) .foot{padding-bottom:140px}body:has(.bar.on) .toast{bottom:92px}}

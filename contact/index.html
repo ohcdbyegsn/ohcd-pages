@@ -31,6 +31,7 @@ $$('[data-add]').forEach(function(b){b.addEventListener('click',function(){add(b
 $$('[data-now]').forEach(function(a){a.addEventListener('click',function(){var o=get();if(!o[a.dataset.now]){o[a.dataset.now]=1;put(o)}})});
 count();window.addEventListener('pageshow',count);
 var bar=$('.bar'),acts=$('.phero .acts');if(bar&&acts){var near=function(){bar.classList.toggle('on',acts.getBoundingClientRect().bottom<64)};addEventListener('scroll',near,{passive:true});addEventListener('resize',near);near()}
+$$('button.fr').forEach(function(b){b.addEventListener('click',function(){b.classList.add('ok');b.setAttribute('aria-disabled','true')})});
 var list=$('#lines');if(!list)return;var form=$('#order'),err={};
 var dash='<span class="d">'+two('DRAFT: price to come from EGSN','مسودة: السعر في انتظار EGSN')+'</span>',egp=function(n){return two(n.toLocaleString('en')+' EGP',n.toLocaleString('ar-EG')+' جنيه')};
 function draw(){var o=get(),ks=Object.keys(o),sum=0,known=true;$('#full').hidden=!ks.length;$('#none').hidden=!!ks.length;
